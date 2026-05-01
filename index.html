@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperSpeed - Premium Speed Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#0b0d17] text-white font-['Outfit'] min-h-screen flex flex-col items-center justify-center p-4 overflow-hidden">
+    
+    <!-- Corner Ad Banners -->
+    <div class="fixed top-4 left-4 w-[300px] h-[250px] glass-card border border-white/10 rounded-xl hidden lg:flex items-center justify-center z-50">
+        <span class="text-white/20 text-xs uppercase tracking-tighter text-center px-2">AdSense Banner<br>(Top Left 300x250)</span>
+    </div>
+    <div class="fixed top-4 right-4 w-[300px] h-[250px] glass-card border border-white/10 rounded-xl hidden lg:flex items-center justify-center z-50">
+        <span class="text-white/20 text-xs uppercase tracking-tighter text-center px-2">AdSense Banner<br>(Top Right 300x250)</span>
+    </div>
+    <div class="fixed bottom-4 left-4 w-[300px] h-[250px] glass-card border border-white/10 rounded-xl hidden lg:flex items-center justify-center z-50">
+        <span class="text-white/20 text-xs uppercase tracking-tighter text-center px-2">AdSense Banner<br>(Bottom Left 300x250)</span>
+    </div>
+    <div class="fixed bottom-4 right-4 w-[300px] h-[250px] glass-card border border-white/10 rounded-xl hidden lg:flex items-center justify-center z-50">
+        <span class="text-white/20 text-xs uppercase tracking-tighter text-center px-2">AdSense Banner<br>(Bottom Right 300x250)</span>
+    </div>
+
+    <!-- Background Gradients -->
+    <div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/20 blur-[120px] pointer-events-none"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-purple-600/20 blur-[120px] pointer-events-none"></div>
+
+    <!-- Header Ad Slot Placeholder -->
+    <div class="w-full max-w-4xl mb-8">
+        <div class="glass-card h-24 flex items-center justify-center border border-white/10 rounded-2xl">
+            <span class="text-white/30 text-sm tracking-widest uppercase">AdSense Placeholder (728x90)</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="w-full max-w-5xl flex flex-col items-center">
+        
+        <div class="flex flex-col md:flex-row items-center justify-center gap-12 w-full">
+            
+            <!-- Left Stats -->
+            <div class="flex flex-col gap-6 order-2 md:order-1 w-full md:w-64">
+                <div class="glass-card p-6 rounded-3xl border border-white/10 text-center">
+                    <h3 class="text-white/50 text-xs uppercase tracking-widest mb-1">Download</h3>
+                    <div class="text-4xl font-bold mb-1" id="dlText">0.0</div>
+                    <div class="text-white/30 text-xs italic">Mbps</div>
+                </div>
+            </div>
+
+            <!-- Central Gauge -->
+            <div class="relative w-80 h-80 order-1 md:order-2">
+                <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-500/10 to-purple-500/10 blur-2xl animate-pulse"></div>
+                
+                <svg viewBox="0 0 100 100" class="w-full h-full transform -rotate-90">
+                    <!-- Background Track -->
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="8" stroke-linecap="round" />
+                    <!-- Progress Track -->
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="url(#gaugeGradient)" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="283" stroke-linecap="round" id="gaugeProgress" class="transition-all duration-300" />
+                    
+                    <defs>
+                        <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#3b82f6" />
+                            <stop offset="100%" stop-color="#a855f7" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <!-- Center Content -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <button id="startBtn" class="w-32 h-32 rounded-full bg-gradient-to-tr from-blue-600 to-purple-600 shadow-[0_0_50px_-10px_rgba(59,130,246,0.5)] flex items-center justify-center text-xl font-bold tracking-widest hover:scale-105 transition-transform active:scale-95 group">
+                        <span class="group-hover:tracking-[0.2em] transition-all" id="btnLabel">START</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Stats -->
+            <div class="flex flex-col gap-6 order-3 w-full md:w-64">
+                <div class="glass-card p-6 rounded-3xl border border-white/10 text-center">
+                    <h3 class="text-white/50 text-xs uppercase tracking-widest mb-1">Upload</h3>
+                    <div class="text-4xl font-bold mb-1" id="ulText">0.0</div>
+                    <div class="text-white/30 text-xs italic">Mbps</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl border border-white/10 flex justify-between items-center">
+                    <span class="text-white/50 text-xs uppercase tracking-widest">Ping</span>
+                    <span class="font-bold text-blue-400" id="pingText">0 ms</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- IP / Server Info -->
+        <div class="mt-12 text-center text-white/40 text-sm">
+            <p id="ipInfo">Detecting your connection...</p>
+        </div>
+
+    </main>
+
+    <!-- Footer Ad Slot Placeholder -->
+    <div class="w-full max-w-4xl mt-12">
+        <div class="glass-card h-32 flex flex-col items-center justify-center border border-white/10 rounded-2xl">
+            <span class="text-white/30 text-sm tracking-widest uppercase mb-2">Native Ad Placement</span>
+            <div class="w-[300px] h-1 bg-white/5 rounded-full overflow-hidden">
+                <div class="h-full bg-blue-500/20 w-1/2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/speedtest.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
